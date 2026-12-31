@@ -1,0 +1,86 @@
+/* padding + border count inside the width, so sizes stay predictable */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 10px;
+}
+
+/* shared by every black block */
+.banner,
+.box,
+.announcements {
+  background-color: black;
+  color: red;
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  text-align: center;
+}
+
+.banner {
+  padding: 20px;
+}
+
+.banner h1,
+.banner p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+.intro {
+  text-align: center;
+  font-size: 30px;
+  font-style: italic;
+}
+
+/* container: puts boxes and logo next to each other */
+.main-row {
+  display: flex;
+  align-items: center;      /* lines them up vertically */
+  justify-content: center;
+  gap: 60px;                /* space between boxes and logo */
+  max-width: 1250px;
+  margin: 40px auto;        /* auto left/right = centered */
+}
+
+/* the column of boxes */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                /* space between boxes */
+  width: 180px;
+  flex-shrink: 0;
+}
+
+/* one class for all the boxes */
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  padding: 10px;
+  font-size: 14px;
+  text-decoration: none;
+  color: white;
+}
+
+a.box:hover {
+  background-color: white;
+  color: black;
+  outline: 2px solid black;
+}
+
+/* bigger number = bigger logo */
+.logo {
+  width: 700px;
+  min-width: 0;
+  flex-shrink: 1;
+  height: auto;
+}
+
+.closing {
+  text-align: center;
+}
